@@ -11,7 +11,7 @@
 .home-page .site-footer { border-top: 1px solid var(--line); }
 
 .curriculum-table-heading { margin: 28px 0 14px; font-size: var(--font-section); }
-.curriculum-scroll { width: 100%; overflow-x: auto; overflow-y: visible; padding-bottom: 4px; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+.curriculum-scroll { width: 100%; overflow-x: auto; padding-bottom: 4px; }
 .curriculum-layout { width: 100%; min-width: 900px; }
 .curriculum-headings,
 .curriculum-grid {
@@ -275,40 +275,4 @@
     max-width: none;
     transform-origin: top left;
   }
-}
-
-
-/* Compact phone landscape: fit the overview without forcing horizontal scrolling. */
-@media (max-height: 500px) and (max-width: 950px) and (orientation: landscape) {
-  .curriculum-layout {
-    width: 100%;
-    min-width: 0;
-  }
-  .curriculum-headings,
-  .curriculum-grid {
-    grid-template-columns: 24px repeat(8, minmax(0, 1fr)) 26px;
-    column-gap: 5px;
-  }
-  .curriculum-headings.curriculum-columns-5,
-  .curriculum-grid.curriculum-columns-5 {
-    grid-template-columns: 24px repeat(5, minmax(0, 1fr)) 26px;
-  }
-  .curriculum-grid {
-    grid-template-rows: repeat(7, minmax(42px, 1fr));
-    row-gap: 5px;
-    padding-block: 7px;
-  }
-  .curriculum-grid > output { font-size: 11px; }
-  .curriculum-grid > h2 { font-size: 11px; }
-  .curriculum-module {
-    padding: 5px 3px;
-    gap: 2px;
-  }
-  .curriculum-module > span:first-child,
-  .curriculum-module:not(.curriculum-internship) > span:last-child {
-    font-size: 10px;
-    line-height: 1.1;
-  }
-  .curriculum-module-cell { gap: 3px; }
-  .curriculum-module-cell > .curriculum-module { padding: 2px; }
 }
