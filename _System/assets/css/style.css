@@ -306,3 +306,61 @@
 }
 .site-header nav { align-items: center; }
 .site-header nav .print-all-button { margin: 0; }
+
+
+/* Landscape phones: keep expanded curriculum tables inside the viewport */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Grid items must not inherit the tables' intrinsic minimum width. */
+  .programme-accordion,
+  .programme-accordion > details,
+  .programme-accordion > details > div,
+  #module-overview,
+  #module-overview > section,
+  .study-grid-scroll {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Keep the established portrait scrolling behavior, but fit both
+     official study tables to the available width on phone landscape. */
+  .study-grid-scroll {
+    overflow-x: hidden;
+  }
+  .study-grid-scroll > section {
+    width: 100%;
+    min-width: 0;
+  }
+  .study-data-grid {
+    grid-template-columns:
+      minmax(0, 1.7fr)
+      minmax(0, 2.2fr)
+      minmax(0, .45fr)
+      minmax(0, .45fr)
+      minmax(0, .65fr)
+      minmax(0, .65fr)
+      minmax(0, .35fr);
+    font-size: clamp(9px, 1.15vw, 11px);
+    line-height: 1.3;
+  }
+  .study-data-grid--blocks {
+    grid-template-columns:
+      22px
+      minmax(0, 1.7fr)
+      minmax(0, 2.2fr)
+      minmax(0, .45fr)
+      minmax(0, .45fr)
+      minmax(0, .65fr)
+      minmax(0, .65fr)
+      minmax(0, .35fr);
+  }
+  .study-data-grid > header,
+  .study-data-grid > div {
+    min-width: 0;
+    padding: 5px 4px;
+    overflow-wrap: anywhere;
+  }
+  .study-block-label {
+    padding: 5px 2px !important;
+    font-size: 9px;
+  }
+}
