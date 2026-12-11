@@ -276,3 +276,12 @@
     transform-origin: top left;
   }
 }
+
+
+/* On phones, let the curriculum overview use the available width in landscape. */
+@media (max-width: 700px) and (orientation: landscape) {
+  .curriculum-layout {
+    width: 100%;
+    min-width: 0;
+  }
+}
