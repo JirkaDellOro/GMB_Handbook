@@ -308,19 +308,24 @@
 .site-header nav .print-all-button { margin: 0; }
 
 
-/* Landscape phones: keep expanded curriculum tables inside the viewport */
-@media (orientation: landscape) and (max-height: 500px) {
-  /* Grid items must not inherit the tables' intrinsic minimum width. */
-  .programme-accordion,
-  .programme-accordion > details,
-  .programme-accordion > details > div,
-  #module-overview,
-  #module-overview > section,
-  .study-grid-scroll {
-    min-width: 0;
-    max-width: 100%;
-  }
+/* Prevent intrinsically wide table content from resizing the page,
+   regardless of the current device orientation. */
+.programme-accordion,
+.programme-accordion > details,
+.programme-accordion > details > div,
+#module-overview,
+#module-overview > section,
+#curriculum-panel,
+#curriculum-panel > div,
+.curriculum-scroll,
+.curriculum-layout,
+.study-grid-scroll {
+  min-width: 0;
+  max-width: 100%;
+}
 
+/* Landscape phones: fit expanded study tables to the viewport */
+@media (orientation: landscape) and (max-height: 500px) {
   /* Keep the established portrait scrolling behavior, but fit both
      official study tables to the available width on phone landscape. */
   .study-grid-scroll {
