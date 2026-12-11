@@ -323,13 +323,6 @@
   max-width: 100%;
 }
 
-/* Keep the overview matrix readable on phones; the wrapper provides scrolling. */
-@media (max-width: 700px) {
-  .curriculum-layout {
-    min-width: 760px;
-    max-width: none;
-  }
-}
 
 /* Landscape phones: fit expanded study tables to the viewport */
 @media (orientation: landscape) and (max-height: 500px) {
